@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probability and Statistics (Topic: Arithmetic Mean)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pure: #ffffff;
+      --border-subtle: #e2e8f0;
+      --text-slate: #1e293b;
+      --accent-indigo: #4338ca;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #ffffff;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #ffffff;
+      color: var(--text-slate);
+      min-height: 100vh;
+      overflow-x: hidden;
+      touch-action: pan-y;
+    }
+
+    .font-mono-num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Smooth vertical scrolling without false proctor triggers */
+    .smooth-scroll-area {
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* 2D scrollable admin table container */
+    .admin-grid-2d {
+      overflow: auto;
+      touch-action: pan-x pan-y;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    /* Perched "whee!" bugs strictly on primary action buttons */
+    .btn-with-bug {
+      position: relative;
+      overflow: visible !important;
+    }
+
+    .perched-bug {
+      position: absolute;
+      top: -11px;
+      right: -6px;
+      width: 22px;
+      height: 18px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 15;
+      transform-origin: center bottom;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-with-bug:hover .perched-bug {
+      animation: bugIdleWiggle 0.45s ease-in-out infinite alternate;
+    }
+
+    .perched-bug.bug-hop {
+      animation: bugHopWhee 680ms cubic-bezier(0.22, 0.9, 0.32, 1) forwards !important;
+    }
+
+    .whee-bubble {
+      position: absolute;
+      top: -28px;
+      right: -14px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 20;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: #4338ca;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 9999px;
+      padding: 2.5px 6px;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.1);
+      opacity: 0;
+    }
+
+    .btn-with-bug:hover .whee-bubble {
+      opacity: 1;
+      transform: translateY(-2px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .whee-bubble.bubble-pop {
+      animation: bubblePopWhee 680ms ease-out forwards !important;
+    }
+
+    @keyframes bugIdleWiggle {
+      0% { transform: rotate(-6deg) translateY(0); }
+      100% { transform: rotate(8deg) translateY(-2px); }
+    }
+
+    @keyframes bugHopWhee {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+      35% { transform: translate3d(8px, -16px, 0) rotate(18deg) scale(1.14); opacity: 1; }
+      75% { transform: translate3d(20px, -28px, 0) rotate(32deg) scale(1.04); opacity: 0.9; }
+      100% { transform: translate3d(32px, -42px, 0) rotate(48deg) scale(0.8); opacity: 0; }
+    }
+
+    @keyframes bubblePopWhee {
+      0% { opacity: 0; transform: translate3d(0, 2px, 0) scale(0.85); }
+      25% { opacity: 1; transform: translate3d(4px, -7px, 0) scale(1.05); }
+      80% { opacity: 1; transform: translate3d(12px, -16px, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(18px, -22px, 0) scale(0.9); }
+    }
+
+    @keyframes bannerSlideIn {
+      0% { opacity: 0; transform: translateY(-8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .banner-animate {
+      animation: bannerSlideIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 selection:bg-indigo-100 selection:text-indigo-950">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-indigo-200 bg-indigo-50 text-base font-extrabold text-indigo-800 font-mono-num">
+          x̄
+        </div>
+        <div class="min-w-0">
+          <p class="truncate text-[11px] font-bold uppercase tracking-wider text-indigo-700">
+            Proctored Assessment • Quantitative Aptitude
+          </p>
+          <h1 class="truncate text-sm font-extrabold text-slate-800 sm:text-lg">
+            Probability and Statistics (Topic: Arithmetic Mean)
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div id="liveTimerBadge" class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 font-mono-num sm:text-sm">
+          <svg class="h-4 w-4 text-indigo-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M12 9v4l2.5 2.5"></path>
+            <path d="M9 2h6"></path>
+          </svg>
+          <span id="timerDisplay">30:00</span>
+        </div>
+
+        <button
+          id="openAdminBtn"
+          type="button"
+          data-action-bug="pink"
+          onclick="window.openAdminPortalModal && window.openAdminPortalModal(event)"
+          class="btn-with-bug rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 shadow-2xs transition hover:bg-slate-50 active:scale-[0.99] cursor-pointer sm:text-sm"
+        >
+          Admin Portal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 space-y-6 bg-white">
+    <!-- =====================================================================
+         PRE-TEST VIEW (EXACT VERTICAL ORDER):
+         1. Study Reference & Formula Notes
+         2. Test Instructions & Proctoring Rules
+         3. Student Registration Card
+         ===================================================================== -->
+    <section id="preTestSection" class="space-y-6">
+      <!-- SECTION 1: STUDY REFERENCE & FORMULA NOTES -->
+      <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8 space-y-6">
+        <div class="space-y-2 border-b border-slate-200 pb-4">
+          <span class="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-800">
+            Section 1 • Study Reference &amp; Formula Notes
+          </span>
+          <h2 class="text-2xl font-extrabold tracking-tight text-slate-800 sm:text-3xl">
+            Arithmetic Mean (x̄) — Core Methods, Formulas &amp; Worked Example
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-600 sm:text-base">
+            The <strong>Arithmetic Mean</strong> (<span class="font-mono-num font-bold text-slate-800">x̄</span>) is the primary measure of central tendency obtained by dividing the sum of all observations by the total number of observations. Review all formulas carefully before registering below.
+          </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Direct Method -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-800">
+              1. Direct Method (Ungrouped Data)
+            </h3>
+            <p class="rounded-xl border border-indigo-100 bg-indigo-50/60 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-900 font-mono-num">
+              x̄ = (∑ xᵢ) / n = (x₁ + x₂ + … + xₙ) / n
+            </p>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-600">
+              Add every observation <span class="font-mono-num">xᵢ</span> and divide by total count <span class="font-mono-num">n</span>.
+            </p>
+          </div>
+
+          <!-- Grouped Frequency Distribution -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-800">
+              2. Grouped Frequency Distribution
+            </h3>
+            <p class="rounded-xl border border-indigo-100 bg-indigo-50/60 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-900 font-mono-num">
+              x̄ = (∑ fᵢ·xᵢ) / (∑ fᵢ), &nbsp;xᵢ = (Lᵢ + Uᵢ) / 2
+            </p>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-600">
+              Multiply each value or class midpoint <span class="font-mono-num">xᵢ</span> by its frequency <span class="font-mono-num">fᵢ</span> and divide by total frequency <span class="font-mono-num">N = ∑ fᵢ</span>.
+            </p>
+          </div>
+
+          <!-- Assumed Mean Method -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-800">
+              3. Assumed Mean Method
+            </h3>
+            <p class="rounded-xl border border-indigo-100 bg-indigo-50/60 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-900 font-mono-num">
+              dᵢ = xᵢ − A &nbsp;⇒&nbsp; x̄ = A + (∑ fᵢ·dᵢ) / (∑ fᵢ)
+            </p>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-600">
+              Choose an arbitrary constant <span class="font-mono-num">A</span> (usually a central value) to compute smaller deviations <span class="font-mono-num">dᵢ</span>.
+            </p>
+          </div>
+
+          <!-- Step-Deviation Method -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-800">
+              4. Step-Deviation Method
+            </h3>
+            <p class="rounded-xl border border-indigo-100 bg-indigo-50/60 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-900 font-mono-num">
+              uᵢ = (xᵢ − A) / h &nbsp;⇒&nbsp; x̄ = A + h · [(∑ fᵢ·uᵢ) / (∑ fᵢ)]
+            </p>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-600">
+              When class intervals have equal width <span class="font-mono-num">h</span>, divide deviations by <span class="font-mono-num">h</span> to simplify large calculations.
+            </p>
+          </div>
+
+          <!-- Weighted Mean -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-800">
+              5. Weighted Arithmetic Mean
+            </h3>
+            <p class="rounded-xl border border-indigo-100 bg-indigo-50/60 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-900 font-mono-num">
+              x̄w = (∑ wᵢ·xᵢ) / (∑ wᵢ)
+            </p>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-600">
+              Assigns relative importance weights <span class="font-mono-num">wᵢ</span> to observations (e.g., course credits or index weights).
+            </p>
+          </div>
+
+          <!-- Combined Mean -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-800">
+              6. Combined Arithmetic Mean
+            </h3>
+            <p class="rounded-xl border border-indigo-100 bg-indigo-50/60 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-900 font-mono-num">
+              x̄₁₂ = (n₁·x̄₁ + n₂·x̄₂) / (n₁ + n₂)
+            </p>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-600">
+              Merges two distinct subgroups of sizes <span class="font-mono-num">n₁, n₂</span> and means <span class="font-mono-num">x̄₁, x̄₂</span> into one overall mean.
+            </p>
+          </div>
+
+          <!-- Properties of Arithmetic Mean -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-2 md:col-span-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-800">
+              7. Algebraic Properties of Arithmetic Mean
+            </h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+              <li><strong>Zero Deviation Sum:</strong> <span class="font-mono-num font-semibold">∑(xᵢ − x̄) = 0</span> always holds for any finite dataset.</li>
+              <li><strong>Change of Origin &amp; Scale:</strong> If <span class="font-mono-num font-semibold">yᵢ = a + b·xᵢ</span>, then <span class="font-mono-num font-semibold">ȳ = a + b·x̄</span>.</li>
+              <li><strong>Least Squares Property:</strong> <span class="font-mono-num font-semibold">∑(xᵢ − c)²</span> is uniquely minimized when <span class="font-mono-num font-semibold">c = x̄</span>.</li>
+              <li><strong>Total Sum Recovery:</strong> <span class="font-mono-num font-semibold">∑ xᵢ = n · x̄</span> (used to find missing observations or correct misread entries).</li>
+            </ul>
+          </div>
+
+          <!-- Worked Example -->
+          <div class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 sm:p-5 space-y-2 md:col-span-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-indigo-950">
+              8. Worked Example (Step-Deviation Method)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong>Problem:</strong> Class intervals <span class="font-mono-num">10–20, 20–30, 30–40, 40–50</span> have frequencies <span class="font-mono-num">f = [4, 6, 8, 2]</span>. Find <span class="font-mono-num">x̄</span>.<br />
+              <strong>Solution:</strong> Midpoints <span class="font-mono-num">xᵢ = [15, 25, 35, 45]</span>, class width <span class="font-mono-num">h = 10</span>. Let Assumed Mean <span class="font-mono-num">A = 25</span>.
+              Then <span class="font-mono-num">uᵢ = (xᵢ − 25)/10 = [-1, 0, 1, 2]</span>, <span class="font-mono-num">∑ fᵢ·uᵢ = 4(-1) + 6(0) + 8(1) + 2(2) = 8</span>, and <span class="font-mono-num">N = 20</span>.
+              Thus, <span class="font-mono-num font-bold text-indigo-900">x̄ = 25 + 10 × (8 / 20) = 25 + 4 = 29</span>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 2: TEST INSTRUCTIONS & PROCTORING RULES -->
+      <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8 space-y-4">
+        <div class="space-y-1">
+          <span class="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-800">
+            Section 2 • Test Instructions &amp; Proctoring Rules
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">
+            Examination Guidelines &amp; Strict 1-Warning Proctoring Policy
+          </h2>
+        </div>
+
+        <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <li><strong>Format &amp; Duration:</strong> The assessment consists of <strong>30 Multiple-Choice Questions (MCQs)</strong> on Arithmetic Mean to be completed within <strong>30 minutes (30:00)</strong>.</li>
+          <li><strong>Smooth Navigation:</strong> You may scroll smoothly up and down and jump between questions <span class="font-mono-num">1–30</span> freely. Normal vertical scrolling never triggers any warning.</li>
+          <li><strong>Strict 1-Warning Limit (0/1 → 1/1):</strong> Active proctoring monitors three prohibited actions:
+            <span class="font-semibold text-slate-900">(1) Text Copy / Selection Detected</span> (copying, cutting, context-menu, or text selection),
+            <span class="font-semibold text-slate-900">(2) Screenshot Detected</span> (PrintScreen/capture shortcuts, screen sharing, or multi-finger capture gestures), and
+            <span class="font-semibold text-slate-900">(3) Gemini / AI Overlay Detected</span> (AI assistant bottom-sheets, Circle-to-Search/screen-search scrims, split-screen, or tab/app switching).
+          </li>
+          <li><strong>Auto-Submission Enforcement:</strong> The <strong>1st violation</strong> displays a prominent Warning Banner (<span class="font-mono-num font-bold text-rose-700">Warning 1 of 1</span>). Any <strong>2nd violation</strong> immediately auto-submits your test and logs the violation in the Admin Portal.</li>
+        </ul>
+      </article>
+
+      <!-- SECTION 3: STUDENT REGISTRATION CARD -->
+      <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8 space-y-5">
+        <div class="space-y-1">
+          <span class="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-800">
+            Section 3 • Student Registration
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">
+            Candidate Details &amp; Launch
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+          Enter your academic details and Email ID below, then tap <strong>Start Assessment</strong> to begin.
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <label for="studentName" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+            Full Name *
+          </label>
+          <input
+            id="studentName"
+            type="text"
+            autocomplete="name"
+            placeholder="e.g., Ananya Verma"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          />
+        </div>
+
+        <div>
+          <label for="studentRoll" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+            Roll Number *
+          </label>
+          <input
+            id="studentRoll"
+            type="text"
+            placeholder="e.g., 24BCA108"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          />
+        </div>
+
+        <div>
+          <label for="studentClass" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+            Class / Course *
+          </label>
+          <input
+            id="studentClass"
+            type="text"
+            placeholder="e.g., B.Sc. Statistics / BCA"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          />
+        </div>
+
+        <div>
+          <label for="studentEmail" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+            Email ID *
+          </label>
+          <input
+            id="studentEmail"
+            type="email"
+            autocomplete="email"
+            placeholder="e.g., ananya@college.edu"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          />
+        </div>
+      </div>
+
+      <p id="registrationErrorMsg" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs sm:text-sm font-semibold text-rose-800"></p>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <p class="text-xs text-slate-500">
+            Proctoring activates automatically once the assessment starts.
+          </p>
+          <button
+            id="startAssessmentBtn"
+            type="button"
+            data-action-bug="blue"
+            onclick="window.startAssessmentFlow && window.startAssessmentFlow(event)"
+            class="btn-with-bug rounded-2xl bg-indigo-700 px-6 py-3 text-sm font-bold text-white shadow-2xs transition hover:bg-indigo-800 active:scale-[0.99] cursor-pointer"
+          >
+            Start Assessment
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- =====================================================================
+         ACTIVE ASSESSMENT VIEW
+         ===================================================================== -->
+    <section id="activeQuizSection" class="hidden space-y-6 bg-white">
+      <!-- PROMINENT PROCTORING WARNING BANNER (1/1) -->
+      <div
+        id="proctorWarningBanner"
+        role="alert"
+        class="hidden banner-animate rounded-2xl border-2 border-rose-500 bg-rose-50 p-4 sm:p-5 shadow-md"
+      >
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center rounded-full bg-rose-600 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
+                Proctoring Alert
+              </span>
+              <span id="warningBannerTitle" class="text-sm sm:text-base font-extrabold text-rose-900">
+                Gemini / AI Overlay Detected
+              </span>
+            </div>
+            <p id="warningBannerSubtitle" class="text-xs sm:text-sm font-bold text-rose-800">
+              Warning 1 of 1 — Next violation will auto-submit your test!
+            </p>
+          </div>
+          <button
+            id="dismissBannerBtn"
+            type="button"
+            onclick="window.dismissWarningBanner && window.dismissWarningBanner()"
+            class="rounded-xl border border-rose-300 bg-white px-3 py-1.5 text-xs font-bold text-rose-800 hover:bg-rose-100 cursor-pointer"
+          >
+            Acknowledge
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Info & Status Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+        <div>
+          <p id="activeStudentMeta" class="text-sm font-extrabold text-slate-800"></p>
+          <p class="text-xs text-slate-500">Probability and Statistics • Topic: Arithmetic Mean</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <span
+            id="warningStatusBadge"
+            class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs sm:text-sm font-extrabold text-slate-800 font-mono-num"
+          >
+            Warnings: 0/1
+          </span>
+          <span
+            id="questionProgressBadge"
+            class="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs sm:text-sm font-extrabold text-indigo-800 font-mono-num"
+          >
+            Question 1 / 30
+          </span>
+        </div>
+      </div>
+
+      <!-- 30-Button Question Palette (Clean, Zero Bugs) -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2.5">
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span class="font-bold text-slate-700">Question Palette (1–30)</span>
+          <span id="answeredCountLabel" class="font-mono-num font-semibold">Answered: 0 / 30</span>
+        </div>
+        <div id="questionPaletteGrid" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Active Question Card (Options A/B/C/D have Zero Bugs) -->
+      <div class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-2xs space-y-5">
+        <div class="space-y-1.5">
+          <p id="questionTopicTag" class="text-xs font-bold uppercase tracking-wider text-indigo-700">
+            Arithmetic Mean
+          </p>
+          <h2 id="questionPromptText" class="text-lg font-extrabold leading-snug text-slate-800 sm:text-xl">
+            Loading question...
+          </h2>
+        </div>
+
+        <div id="answerOptionsList" class="space-y-2.5"></div>
+
+        <!-- Bottom Action Buttons (Strictly Perched Bugs) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="prevQuestionBtn"
+              type="button"
+              data-action-bug="pink"
+              onclick="window.navigateQuestion && window.navigateQuestion(-1)"
+              class="btn-with-bug rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+            >
+              Previous
+            </button>
+            <button
+              id="nextQuestionBtn"
+              type="button"
+              data-action-bug="blue"
+              onclick="window.navigateQuestion && window.navigateQuestion(1)"
+              class="btn-with-bug rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+            >
+              Next
+            </button>
+            <button
+              id="clearAnswerBtn"
+              type="button"
+              data-action-bug="pink"
+              onclick="window.clearCurrentAnswer && window.clearCurrentAnswer()"
+              class="btn-with-bug rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+            >
+              Clear Answer
+            </button>
+          </div>
+
+          <button
+            id="saveSubmitBtn"
+            type="button"
+            data-action-bug="blue"
+            onclick="window.handleManualSubmit && window.handleManualSubmit()"
+            class="btn-with-bug rounded-2xl bg-indigo-700 px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-2xs hover:bg-indigo-800 cursor-pointer"
+          >
+            Save &amp; Submit Test
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         RESULT SUMMARY & DETAILED QUESTION REVIEW VIEW
+         ===================================================================== -->
+    <section id="resultSection" class="hidden space-y-6">
+      <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xs space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-5">
+          <div class="space-y-1.5">
+            <span
+              id="resultStatusPill"
+              class="inline-block rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-800"
+            >
+              Submitted
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-800 sm:text-3xl">
+              Assessment Result &amp; Answer Key Review
+            </h2>
+            <p id="resultCandidateLine" class="text-xs sm:text-sm text-slate-600"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="scrollReviewBtn"
+              type="button"
+              data-action-bug="pink"
+              onclick="document.getElementById('answerReviewContainer')?.scrollIntoView({ behavior: 'smooth' })"
+              class="btn-with-bug rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 cursor-pointer"
+            >
+              Jump to Answer Review
+            </button>
+            <button
+              id="newAttemptBtn"
+              type="button"
+              data-action-bug="blue"
+              onclick="window.resetToPreTest && window.resetToPreTest()"
+              class="btn-with-bug rounded-2xl bg-indigo-700 px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-indigo-800 cursor-pointer"
+            >
+              New Attempt
+            </button>
+          </div>
+        </div>
+
+        <!-- Score Metrics Grid -->
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <p class="text-xs font-semibold text-slate-500">Total Score</p>
+            <p id="metricScore" class="mt-1 text-xl font-extrabold text-slate-800 font-mono-num">0 / 30</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <p class="text-xs font-semibold text-slate-500">Percentage</p>
+            <p id="metricPercentage" class="mt-1 text-xl font-extrabold text-indigo-700 font-mono-num">0%</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <p class="text-xs font-semibold text-slate-500">Grade</p>
+            <p id="metricGrade" class="mt-1 text-xl font-extrabold text-indigo-800 font-mono-num">-</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <p class="text-xs font-semibold text-slate-500">Proctor Warnings</p>
+            <p id="metricWarnings" class="mt-1 text-xl font-extrabold text-slate-800 font-mono-num">0/1</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <p class="text-xs font-semibold text-slate-500">Time Taken</p>
+            <p id="metricTimeTaken" class="mt-1 text-xl font-extrabold text-slate-800 font-mono-num">00m 00s</p>
+          </div>
+        </div>
+
+        <!-- Violation Log Box -->
+        <div id="resultViolationLogBox" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Proctoring &amp; Violation Log</p>
+          <p id="resultViolationLogText" class="text-xs sm:text-sm text-slate-700">No proctoring violations recorded.</p>
+        </div>
+
+        <!-- Full 30-Question Answer Key & Explanation Review -->
+        <div id="answerReviewContainer" class="space-y-3 pt-2">
+          <h3 class="text-lg font-extrabold text-slate-800">Detailed 30-Question Review</h3>
+          <div id="reviewItemsList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       IMMEDIATE WARNING POPUP OVERLAY (1/1)
+       ===================================================================== -->
+  <div
+    id="proctorAlertModal"
+    class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+    style="display: none;"
+  >
+    <div class="w-full max-w-md rounded-3xl border-2 border-rose-500 bg-white p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <span class="rounded-full bg-rose-600 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-white">
+          Warning 1 of 1
+        </span>
+        <span class="text-xs font-extrabold text-rose-700 font-mono-num">
+          Final Warning
+        </span>
+      </div>
+      <h3 id="modalViolationHeading" class="text-xl font-extrabold text-rose-900">
+        Gemini / AI Overlay Detected
+      </h3>
+      <p id="modalViolationBody" class="text-sm leading-relaxed text-slate-700">
+        Warning 1 of 1 — Next violation will auto-submit your test!
+      </p>
+      <button
+        id="continueAfterWarningBtn"
+        type="button"
+        data-action-bug="blue"
+        onclick="window.closeWarningModal && window.closeWarningModal()"
+        class="btn-with-bug w-full rounded-2xl bg-indigo-700 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-800 cursor-pointer"
+      >
+        I Understand — Resume Test
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PASSWORD-PROTECTED ADMIN PORTAL MODAL (Password: Myclass123)
+       ===================================================================== -->
+  <div
+    id="adminPortalModal"
+    class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs smooth-scroll-area"
+    style="display: none;"
+  >
+    <div class="w-full max-w-6xl max-h-[92vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xl space-y-6 my-auto">
+      <div class="flex items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-700">Instructor &amp; Proctor Console</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Admin Portal — Arithmetic Mean Records</h2>
+        </div>
+        <button
+          id="closeAdminModalBtn"
+          type="button"
+          onclick="window.closeAdminPortalModal && window.closeAdminPortalModal()"
+          class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 cursor-pointer"
+        >
+          Close
+        </button>
+      </div>
+
+      <!-- Password Gate -->
+      <div id="adminAuthPane" class="max-w-md mx-auto py-4 space-y-4">
+        <div class="space-y-1.5">
+          <label for="adminPasswordField" class="block text-xs font-bold uppercase tracking-wide text-slate-700">
+            Enter Admin Password
+          </label>
+          <input
+            id="adminPasswordField"
+            type="password"
+            placeholder="Enter password"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();window.unlockAdminPortal&&window.unlockAdminPortal();}"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          />
+        </div>
+        <p id="adminAuthError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-800">
+          Incorrect password. Access denied.
+        </p>
+        <button
+          id="unlockAdminBtn"
+          type="button"
+          data-action-bug="blue"
+          onclick="window.unlockAdminPortal && window.unlockAdminPortal()"
+          class="btn-with-bug w-full rounded-2xl bg-indigo-700 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-800 cursor-pointer"
+        >
+          Unlock Portal
+        </button>
+      </div>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="adminDataPane" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[240px]">
+            <input
+              id="adminFilterInput"
+              type="text"
+              oninput="window.renderAdminTable && window.renderAdminTable()"
+              placeholder="Search name, roll, class, status, or violation..."
+              class="w-full sm:w-72 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            />
+            <span class="text-xs sm:text-sm text-slate-700">
+              Total Records: <strong id="adminTotalCount" class="font-mono-num">0</strong>
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="exportXlsxBtn"
+              type="button"
+              data-action-bug="blue"
+              onclick="window.exportRecordsXlsx && window.exportRecordsXlsx()"
+              class="btn-with-bug rounded-xl bg-indigo-700 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-indigo-800 cursor-pointer"
+            >
+              Export .xlsx
+            </button>
+            <button
+              id="exportCsvBtn"
+              type="button"
+              data-action-bug="pink"
+              onclick="window.exportRecordsCsv && window.exportRecordsCsv()"
+              class="btn-with-bug rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 cursor-pointer"
+            >
+              Export CSV
+            </button>
+            <button
+              id="exportTsvBtn"
+              type="button"
+              data-action-bug="blue"
+              onclick="window.exportRecordsTsv && window.exportRecordsTsv()"
+              class="btn-with-bug rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 cursor-pointer"
+            >
+              Export / Copy TSV
+            </button>
+            <button
+              id="clearAllRecordsBtn"
+              type="button"
+              onclick="window.clearAllStoredRecords && window.clearAllStoredRecords()"
+              class="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs sm:text-sm font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
+            >
+              Clear Records
+            </button>
+          </div>
+        </div>
+
+        <p id="adminFeedbackBanner" class="hidden rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs sm:text-sm font-semibold text-indigo-900"></p>
+
+        <!-- TSV Copy Drawer -->
+        <div id="adminTsvDrawer" class="hidden rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs sm:text-sm font-bold text-slate-800">TSV Spreadsheet Data</p>
+            <div class="flex items-center gap-2">
+              <button
+                id="copyTsvClipboardBtn"
+                type="button"
+                data-action-bug="pink"
+                onclick="window.copyTsvText && window.copyTsvText()"
+                class="btn-with-bug rounded-xl bg-indigo-700 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-indigo-800 cursor-pointer"
+              >
+                Copy TSV
+              </button>
+              <button
+                type="button"
+                onclick="document.getElementById('adminTsvDrawer').classList.add('hidden')"
+                class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                Close TSV
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="adminTsvBox"
+            rows="5"
+            readonly
+            class="w-full rounded-xl border border-slate-200 bg-white p-3 font-mono-num text-xs text-slate-800 admin-grid-2d focus:outline-none"
+          ></textarea>
+        </div>
+
+        <!-- 2D Scrollable Data Table -->
+        <div class="admin-grid-2d max-h-[55vh] rounded-2xl border border-slate-200 bg-white">
+          <table class="w-full min-w-[1320px] text-left border-collapse text-xs sm:text-sm">
+            <thead class="sticky top-0 z-10 bg-slate-50 text-slate-800 font-extrabold shadow-2xs">
+              <tr>
+                <th class="py-3 px-3.5 border-b border-slate-200">#</th>
+                <th class="py-3 px-3.5 border-b border-slate-200">Timestamp</th>
+                <th class="py-3 px-3.5 border-b border-slate-200">Full Name</th>
+                <th class="py-3 px-3.5 border-b border-slate-200">Roll No.</th>
+                <th class="py-3 px-3.5 border-b border-slate-200">Class / Course</th>
+                <th class="py-3 px-3.5 border-b border-slate-200">Email ID</th>
+                <th class="py-3 px-3.5 border-b border-slate-200">Score</th>
+                <th class="py-3 px-3.5 border-b border-slate-200">Percentage</th>
+                <th class="py-3 px-3.5 border-b border-slate-200">Grade</th>
+                <th class="py-3 px-3.5 border-b border-slate-200">Warnings</th>
+                <th class="py-3 px-3.5 border-b border-slate-200">Violation Details</th>
+                <th class="py-3 px-3.5 border-b border-slate-200">Status</th>
+                <th class="py-3 px-3.5 border-b border-slate-200">Time Taken</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "arithmetic_mean_proctored_records_v2";
+      const ADMIN_PASS = "Myclass123";
+      const TOTAL_DURATION_SEC = 30 * 60;
+      const WARNING_LIMIT = 1;
+      const GRACE_PERIOD_MS = 1400;
+      const VIOLATION_COOLDOWN_MS = 900;
+
+      // Exact standardized violation titles requested
+      const VIOLATION_TYPES = {
+        COPY: "Text Copy / Selection Detected",
+        SCREENSHOT: "Screenshot Detected",
+        AI_OVERLAY: "Gemini / AI Overlay Detected"
+      };
+
+      // 30 Distinct Arithmetic Mean Multiple-Choice Questions
+      const QUESTIONS = [
+        {
+          id: 1,
+          topic: "Ungrouped Data • Direct Method",
+          prompt: "Find the arithmetic mean of the observations: 8, 12, 16, 20, 24.",
+          options: ["14", "16", "18", "20"],
+          answer: 1,
+          explanation: "x̄ = (8 + 12 + 16 + 20 + 24) / 5 = 80 / 5 = 16."
+        },
+        {
+          id: 2,
+          topic: "Ungrouped Data • Direct Method",
+          prompt: "Calculate the arithmetic mean of 15, 22, 29, 36, 43, and 50.",
+          options: ["30.5", "32.5", "34.0", "35.5"],
+          answer: 1,
+          explanation: "Sum = 195 across 6 observations; x̄ = 195 / 6 = 32.5."
+        },
+        {
+          id: 3,
+          topic: "Missing Observation",
+          prompt: "The arithmetic mean of 7, 11, x, 19, and 23 is 15. Find the value of x.",
+          options: ["13", "15", "17", "19"],
+          answer: 1,
+          explanation: "(7 + 11 + x + 19 + 23) / 5 = 15 ⇒ 60 + x = 75 ⇒ x = 15."
+        },
+        {
+          id: 4,
+          topic: "Missing Observation",
+          prompt: "The mean of 6 observations is 18. If 5 of them are 12, 15, 20, 21, and 22, what is the 6th observation?",
+          options: ["16", "18", "20", "24"],
+          answer: 1,
+          explanation: "Total sum = 6 × 18 = 108. Sum of 5 items = 90 ⇒ 6th item = 108 − 90 = 18."
+        },
+        {
+          id: 5,
+          topic: "Discrete Frequency Table",
+          prompt: "For values x = [5, 10, 15, 20] with frequencies f = [2, 4, 3, 1], find the arithmetic mean x̄.",
+          options: ["10.5", "11.5", "12.0", "12.5"],
+          answer: 1,
+          explanation: "∑fᵢxᵢ = 10 + 40 + 45 + 20 = 115; ∑fᵢ = 10 ⇒ x̄ = 115 / 10 = 11.5."
+        },
+        {
+          id: 6,
+          topic: "Discrete Frequency Table • Missing Frequency",
+          prompt: "If x = [10, 20, 30] has frequencies f = [3, p, 2] and the arithmetic mean is 19, find p.",
+          options: ["4", "5", "6", "7"],
+          answer: 1,
+          explanation: "(30 + 20p + 60) / (5 + p) = 19 ⇒ 90 + 20p = 95 + 19p ⇒ p = 5."
+        },
+        {
+          id: 7,
+          topic: "Continuous Grouped Frequency Distribution",
+          prompt: "Class intervals 0–10, 10–20, 20–30 have frequencies 3, 5, 2. Find the grouped arithmetic mean.",
+          options: ["12", "14", "15", "16"],
+          answer: 1,
+          explanation: "Midpoints xᵢ = [5, 15, 25]; ∑fᵢxᵢ = 15 + 75 + 50 = 140; N = 10 ⇒ x̄ = 140 / 10 = 14."
+        },
+        {
+          id: 8,
+          topic: "Continuous Grouped Frequency Distribution",
+          prompt: "Class intervals 10–20, 20–30, 30–40, 40–50 have frequencies 4, 6, 8, 2. Compute x̄.",
+          options: ["27", "28", "29", "30"],
+          answer: 2,
+          explanation: "Midpoints [15, 25, 35, 45]; ∑fᵢxᵢ = 60 + 150 + 280 + 90 = 580; N = 20 ⇒ x̄ = 29."
+        },
+        {
+          id: 9,
+          topic: "Assumed Mean Method",
+          prompt: "In the Assumed Mean formula x̄ = A + (∑fᵢdᵢ)/(∑fᵢ), if A = 50, ∑fᵢ = 25, and ∑fᵢdᵢ = −75, find x̄.",
+          options: ["45", "47", "53", "55"],
+          answer: 1,
+          explanation: "x̄ = 50 + (−75 / 25) = 50 − 3 = 47."
+        },
+        {
+          id: 10,
+          topic: "Assumed Mean Method",
+          prompt: "If A = 120, ∑fᵢdᵢ = 180, and total frequency N = 30, what is the arithmetic mean?",
+          options: ["124", "126", "128", "130"],
+          answer: 1,
+          explanation: "x̄ = 120 + (180 / 30) = 120 + 6 = 126."
+        },
+        {
+          id: 11,
+          topic: "Step-Deviation Method",
+          prompt: "Using x̄ = A + h·[(∑fᵢuᵢ)/(∑fᵢ)] with A = 35, h = 10, ∑fᵢ = 50, and ∑fᵢuᵢ = 15, find x̄.",
+          options: ["36.5", "38.0", "40.0", "42.5"],
+          answer: 1,
+          explanation: "x̄ = 35 + 10 × (15 / 50) = 35 + 3 = 38.0."
+        },
+        {
+          id: 12,
+          topic: "Step-Deviation Method",
+          prompt: "In step-deviation uᵢ = (xᵢ − A) / h, if class width h = 5, A = 22.5, and midpoint xᵢ = 37.5, find uᵢ.",
+          options: ["2", "3", "4", "5"],
+          answer: 1,
+          explanation: "uᵢ = (37.5 − 22.5) / 5 = 15 / 5 = 3."
+        },
+        {
+          id: 13,
+          topic: "Combined Mean",
+          prompt: "Section A has 20 students with mean 65, and Section B has 30 students with mean 75. Find the combined mean.",
+          options: ["69", "70", "71", "72"],
+          answer: 2,
+          explanation: "x̄₁₂ = (20×65 + 30×75) / (20 + 30) = (1300 + 2250) / 50 = 3550 / 50 = 71."
+        },
+        {
+          id: 14,
+          topic: "Combined Mean",
+          prompt: "Two samples of sizes n₁ = 12 and n₂ = 18 have means 40 and 30 respectively. What is the combined mean?",
+          options: ["33", "34", "35", "36"],
+          answer: 1,
+          explanation: "x̄₁₂ = (12×40 + 18×30) / 30 = (480 + 540) / 30 = 1020 / 30 = 34."
+        },
+        {
+          id: 15,
+          topic: "Weighted Mean",
+          prompt: "Find the weighted arithmetic mean for x = [60, 75, 90] with weights w = [1, 2, 2].",
+          options: ["75", "78", "80", "82"],
+          answer: 1,
+          explanation: "x̄w = (60×1 + 75×2 + 90×2) / (1 + 2 + 2) = 390 / 5 = 78."
+        },
+        {
+          id: 16,
+          topic: "Weighted Mean",
+          prompt: "A candidate scores 85 in Theory (weight 3) and 95 in Practical (weight 1). Find the weighted mean score.",
+          options: ["87.5", "88.5", "90.0", "91.5"],
+          answer: 0,
+          explanation: "x̄w = (85×3 + 95×1) / (3 + 1) = (255 + 95) / 4 = 350 / 4 = 87.5."
+        },
+        {
+          id: 17,
+          topic: "Algebraic Properties • Deviations",
+          prompt: "What is the algebraic sum of deviations of all observations from their arithmetic mean, ∑(xᵢ − x̄)?",
+          options: ["0", "1", "n", "x̄"],
+          answer: 0,
+          explanation: "By definition, ∑(xᵢ − x̄) = ∑xᵢ − n·x̄ = 0."
+        },
+        {
+          id: 18,
+          topic: "Algebraic Properties • Least Squares",
+          prompt: "For a set of observations x₁, x₂, …, xₙ, the sum of squared deviations ∑(xᵢ − c)² is minimum when:",
+          options: ["c = 0", "c = median", "c = x̄ (arithmetic mean)", "c = mode"],
+          answer: 2,
+          explanation: "The sum of squared deviations is uniquely minimized when taken about the arithmetic mean x̄."
+        },
+        {
+          id: 19,
+          topic: "Algebraic Properties • Origin & Scale",
+          prompt: "The mean of a dataset is 24. If 6 is subtracted from every observation, what is the new mean?",
+          options: ["16", "18", "24", "30"],
+          answer: 1,
+          explanation: "Subtracting a constant 6 from all observations reduces the mean by 6: 24 − 6 = 18."
+        },
+        {
+          id: 20,
+          topic: "Algebraic Properties • Origin & Scale",
+          prompt: "If the arithmetic mean of x is 14 and each value is transformed by y = 2x + 5, find the mean of y.",
+          options: ["28", "31", "33", "38"],
+          answer: 2,
+          explanation: "ȳ = 2(14) + 5 = 28 + 5 = 33."
+        },
+        {
+          id: 21,
+          topic: "Algebraic Properties • Origin & Scale",
+          prompt: "The mean of 15 observations is 40. If each observation is divided by 5, what is the resulting mean?",
+          options: ["5", "8", "10", "35"],
+          answer: 1,
+          explanation: "Dividing every observation by 5 divides the arithmetic mean by 5: 40 / 5 = 8."
+        },
+        {
+          id: 22,
+          topic: "Correction of Misread Observation",
+          prompt: "The mean of 20 observations was found to be 50. Later, one observation 42 was misread as 62. Find the correct mean.",
+          options: ["48", "49", "50", "51"],
+          answer: 1,
+          explanation: "Correct sum = 20×50 − 62 + 42 = 980; Correct mean = 980 / 20 = 49."
+        },
+        {
+          id: 23,
+          topic: "Inclusion / Exclusion of Observation",
+          prompt: "The mean of 8 numbers is 25. When a 9th number is included, the mean becomes 27. Find the 9th number.",
+          options: ["39", "41", "43", "45"],
+          answer: 2,
+          explanation: "9th number = 9×27 − 8×25 = 243 − 200 = 43."
+        },
+        {
+          id: 24,
+          topic: "Inclusion / Exclusion of Observation",
+          prompt: "The mean of 10 numbers is 32. If one number is excluded, the mean of the remaining 9 becomes 30. Find the excluded number.",
+          options: ["46", "48", "50", "52"],
+          answer: 2,
+          explanation: "Excluded number = 10×32 − 9×30 = 320 − 270 = 50."
+        },
+        {
+          id: 25,
+          topic: "Number Series Mean",
+          prompt: "Find the arithmetic mean of the first 15 natural numbers (1, 2, 3, …, 15).",
+          options: ["7.5", "8.0", "8.5", "9.0"],
+          answer: 1,
+          explanation: "Mean of first n natural numbers = (n + 1) / 2 = (15 + 1) / 2 = 8.0."
+        },
+        {
+          id: 26,
+          topic: "Number Series Mean",
+          prompt: "What is the arithmetic mean of the first 10 positive odd integers (1, 3, 5, …, 19)?",
+          options: ["9", "10", "11", "12"],
+          answer: 1,
+          explanation: "The mean of the first n positive odd numbers equals n = 10."
+        },
+        {
+          id: 27,
+          topic: "Number Series Mean",
+          prompt: "What is the arithmetic mean of the first 7 positive multiples of 6 (6, 12, 18, …, 42)?",
+          options: ["21", "24", "27", "30"],
+          answer: 1,
+          explanation: "For an arithmetic progression, mean = (first + last)/2 = (6 + 42)/2 = 24."
+        },
+        {
+          id: 28,
+          topic: "Grouped Frequency • Missing Frequency",
+          prompt: "Classes 0–10, 10–20, 20–30 have frequencies 4, k, 6. If the grouped mean is 16, find k.",
+          options: ["8", "10", "12", "14"],
+          answer: 1,
+          explanation: "Midpoints [5, 15, 25]; (20 + 15k + 150) / (10 + k) = 16 ⇒ 170 + 15k = 160 + 16k ⇒ k = 10."
+        },
+        {
+          id: 29,
+          topic: "Probability Expectation & Mean",
+          prompt: "A random variable X takes values 2, 4, 6 with probabilities 0.2, 0.5, 0.3. Find its expected mean E(X) = ∑xᵢP(xᵢ).",
+          options: ["4.0", "4.2", "4.4", "4.6"],
+          answer: 1,
+          explanation: "E(X) = 2(0.2) + 4(0.5) + 6(0.3) = 0.4 + 2.0 + 1.8 = 4.2."
+        },
+        {
+          id: 30,
+          topic: "Grouped Frequency • Class Mark",
+          prompt: "In a continuous frequency table, a class interval has lower limit 32.5 and upper limit 47.5. What is its class mark xᵢ?",
+          options: ["38.0", "39.5", "40.0", "41.5"],
+          answer: 2,
+          explanation: "Class mark xᵢ = (32.5 + 47.5) / 2 = 80 / 2 = 40.0."
+        }
+      ];
+
+      // Sample pre-seeded records so Admin Portal immediately demonstrates 2D grid + exports
+      const DEFAULT_SEED_RECORDS = [
+        {
+          id: "seed_1",
+          name: "Aarav Sharma",
+          roll: "24STAT01",
+          studentClass: "B.Sc. Statistics",
+          email: "aarav.sharma@university.edu",
+          score: 27,
+          total: 30,
+          percentage: "90%",
+          percentageNum: 90,
+          grade: "A+",
+          warnings: "0/1",
+          violationReasons: "None",
+          status: "Submitted",
+          timeTaken: "18m 42s",
+          timestamp: "Dec 02, 2026, 08:05 AM",
+          answers: QUESTIONS.map((q, i) => (i < 27 ? q.answer : (q.answer + 1) % 4))
+        },
+        {
+          id: "seed_2",
+          name: "Diya Nair",
+          roll: "24BCA14",
+          studentClass: "BCA Sem III",
+          email: "diya.nair@university.edu",
+          score: 21,
+          total: 30,
+          percentage: "70%",
+          percentageNum: 70,
+          grade: "B",
+          warnings: "1/1",
+          violationReasons: "Gemini / AI Overlay Detected",
+          status: "Auto-Submitted (Proctoring Violation)",
+          timeTaken: "11m 19s",
+          timestamp: "Dec 02, 2026, 08:19 AM",
+          answers: QUESTIONS.map((q, i) => (i < 21 ? q.answer : null))
+        }
+      ];
+
+      const appState = {
+        student: null,
+        currentIndex: 0,
+        answers: Array(QUESTIONS.length).fill(null),
+        warnings: 0,
+        violationLog: [],
+        isActive: false,
+        isSubmitting: false,
+        hasSubmitted: false,
+        startedAtMs: 0,
+        lastViolationMs: 0,
+        suppressUntilMs: 0,
+        remainingSec: TOTAL_DURATION_SEC,
+        timerId: null,
+        focusPollId: null,
+        lastScrollMs: 0,
+        baseInnerH: 0,
+        baseInnerW: 0,
+        baseVvH: 0,
+        baseVvW: 0,
+        baseVvTop: 0,
+        baseVvLeft: 0,
+        baseVvScale: 1
+      };
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SEED_RECORDS));
+            return [...DEFAULT_SEED_RECORDS];
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [...DEFAULT_SEED_RECORDS];
+        } catch (e) {
+          return [...DEFAULT_SEED_RECORDS];
+        }
+      }
+
+      function persistRecords(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          console.error("Storage save error:", e);
+        }
+      }
+
+      function suppressProctorBriefly(ms = 900) {
+        appState.suppressUntilMs = Math.max(appState.suppressUntilMs, Date.now() + ms);
+      }
+
+      function formatClock(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mm = String(Math.floor(s / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        return `${mm}:${ss}`;
+      }
+
+      function formatElapsed(sec) {
+        const s = Math.max(1, Math.floor(sec));
+        const mm = String(Math.floor(s / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        return `${mm}m ${ss}s`;
+      }
+
+      function computeGrade(pct) {
+        if (pct >= 90) return "A+";
+        if (pct >= 80) return "A";
+        if (pct >= 70) return "B";
+        if (pct >= 60) return "C";
+        if (pct >= 50) return "D";
+        return "F";
+      }
+
+      function captureViewportBaseline() {
+        appState.baseInnerH = window.innerHeight || document.documentElement.clientHeight || 0;
+        appState.baseInnerW = window.innerWidth || document.documentElement.clientWidth || 0;
+        if (window.visualViewport) {
+          appState.baseVvH = window.visualViewport.height || appState.baseInnerH;
+          appState.baseVvW = window.visualViewport.width || appState.baseInnerW;
+          appState.baseVvTop = window.visualViewport.offsetTop || 0;
+          appState.baseVvLeft = window.visualViewport.offsetLeft || 0;
+          appState.baseVvScale = window.visualViewport.scale || 1;
+        } else {
+          appState.baseVvH = appState.baseInnerH;
+          appState.baseVvW = appState.baseInnerW;
+          appState.baseVvTop = 0;
+          appState.baseVvLeft = 0;
+          appState.baseVvScale = 1;
+        }
+      }
+
+      function stopBackgroundTimers() {
+        if (appState.timerId !== null) {
+          clearInterval(appState.timerId);
+          appState.timerId = null;
+        }
+        if (appState.focusPollId !== null) {
+          clearInterval(appState.focusPollId);
+          appState.focusPollId = null;
+        }
+      }
+
+      function startAssessmentTimers() {
+        stopBackgroundTimers();
+        const timerEl = document.getElementById("timerDisplay");
+        if (timerEl) timerEl.textContent = formatClock(appState.remainingSec);
+
+        appState.timerId = setInterval(() => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          appState.remainingSec -= 1;
+          if (timerEl) timerEl.textContent = formatClock(appState.remainingSec);
+          if (appState.remainingSec <= 0) {
+            finalizeSubmissionOnce("Auto-Submitted (Time Expired)");
+          }
+        }, 1000);
+
+        // High-frequency focus/overlay watchdog catches mobile AI overlays even when blur doesn't fire
+        appState.focusPollId = setInterval(() => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          inspectOverlayAndFocusSignals();
+        }, 350);
+      }
+
+      function refreshWarningBadgeUI() {
+        const badge = document.getElementById("warningStatusBadge");
+        if (!badge) return;
+        badge.textContent = `Warnings: ${appState.warnings}/${WARNING_LIMIT}`;
+        badge.classList.remove(
+          "border-slate-200",
+          "bg-white",
+          "text-slate-800",
+          "border-rose-500",
+          "bg-rose-50",
+          "text-rose-700"
+        );
+        if (appState.warnings >= WARNING_LIMIT) {
+          badge.classList.add("border-rose-500", "bg-rose-50", "text-rose-700");
+        } else {
+          badge.classList.add("border-slate-200", "bg-white", "text-slate-800");
+        }
+      }
+
+      // Single-flight submission lock guarantees the test never submits twice
+      function finalizeSubmissionOnce(statusLabel) {
+        if (appState.hasSubmitted || appState.isSubmitting) return null;
+        appState.isSubmitting = true;
+        appState.isActive = false;
+        stopBackgroundTimers();
+
+        const alertModal = document.getElementById("proctorAlertModal");
+        if (alertModal) {
+          alertModal.classList.add("hidden");
+          alertModal.style.display = "none";
+        }
+
+        try {
+          let correct = 0;
+          QUESTIONS.forEach((q, idx) => {
+            if (appState.answers[idx] === q.answer) correct += 1;
+          });
+          const total = QUESTIONS.length;
+          const pctNum = Math.round((correct / total) * 100);
+          const grade = computeGrade(pctNum);
+          const elapsedSec = appState.startedAtMs
+            ? Math.max(1, Math.round((Date.now() - appState.startedAtMs) / 1000))
+            : 1;
+
+          const record = {
+            id: `attempt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            name: appState.student ? appState.student.name : "Student",
+            roll: appState.student ? appState.student.roll : "-",
+            studentClass: appState.student ? appState.student.studentClass : "-",
+            email: appState.student ? appState.student.email : "-",
+            score: correct,
+            total,
+            percentage: `${pctNum}%`,
+            percentageNum: pctNum,
+            grade,
+            warnings: `${appState.warnings}/${WARNING_LIMIT}`,
+            violationReasons: appState.violationLog.length ? appState.violationLog.join(" | ") : "None",
+            status: statusLabel,
+            timeTaken: formatElapsed(elapsedSec),
+            timestamp: new Date().toLocaleString([], {
+              year: "numeric",
+              month: "short",
+              day: "2-digit",
+              hour: "2-digit",
+              minute: "2-digit"
+            }),
+            answers: [...appState.answers]
+          };
+
+          const records = loadRecords();
+          records.unshift(record);
+          persistRecords(records);
+
+          appState.hasSubmitted = true;
+          renderResultPage(record);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return record;
+        } finally {
+          appState.isSubmitting = false;
+        }
+      }
+
+      // Core 1-Warning Proctoring Engine
+      function triggerProctorViolation(violationTitle) {
+        if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+        const now = Date.now();
+        if (now < appState.suppressUntilMs) return;
+        if (now - appState.startedAtMs < GRACE_PERIOD_MS) return;
+        if (now - appState.lastViolationMs < VIOLATION_COOLDOWN_MS) return;
+        appState.lastViolationMs = now;
+
+        const cleanTitle = violationTitle || VIOLATION_TYPES.AI_OVERLAY;
+        appState.violationLog.push(cleanTitle);
+
+        // 2nd violation -> immediate single-flight auto-submission
+        if (appState.warnings >= WARNING_LIMIT) {
+          finalizeSubmissionOnce(`Auto-Submitted due to Proctoring Violation (${cleanTitle})`);
+          return;
+        }
+
+        // 1st violation -> Warning 1 of 1 + prominent banner & popup
+        appState.warnings = WARNING_LIMIT;
+        refreshWarningBadgeUI();
+        captureViewportBaseline();
+
+        const banner = document.getElementById("proctorWarningBanner");
+        const bannerTitle = document.getElementById("warningBannerTitle");
+        const bannerSub = document.getElementById("warningBannerSubtitle");
+        if (banner && bannerTitle && bannerSub) {
+          bannerTitle.textContent = cleanTitle;
+          bannerSub.textContent = "Warning 1 of 1 — Next violation will auto-submit your test!";
+          banner.classList.remove("hidden");
+        }
+
+        const modal = document.getElementById("proctorAlertModal");
+        const modalHead = document.getElementById("modalViolationHeading");
+        const modalBody = document.getElementById("modalViolationBody");
+        if (modal && modalHead && modalBody) {
+          modalHead.textContent = cleanTitle;
+          modalBody.textContent = `Proctoring detected: "${cleanTitle}". Warning 1 of 1 — Next violation will auto-submit your test!`;
+          modal.classList.remove("hidden");
+          modal.style.display = "flex";
+        }
+      }
+
+      function isCurrentlyScrolling() {
+        return Date.now() - appState.lastScrollMs < 260;
+      }
+
+      function inspectOverlayAndFocusSignals() {
+        if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+        const now = Date.now();
+        if (now < appState.suppressUntilMs) return;
+        if (now - appState.startedAtMs < GRACE_PERIOD_MS) return;
+
+        // 1. Visibility or focus loss (AI assistant sheet, Circle-to-Search, or app switch)
+        if (document.hidden || !document.hasFocus()) {
+          triggerProctorViolation(VIOLATION_TYPES.AI_OVERLAY);
+          return;
+        }
+
+        // 2. VisualViewport / innerHeight / split-screen shifts
+        const curH = window.innerHeight || document.documentElement.clientHeight || 0;
+        const curW = window.innerWidth || document.documentElement.clientWidth || 0;
+        const vv = window.visualViewport;
+        const vvH = vv ? vv.height : curH;
+        const vvW = vv ? vv.width : curW;
+        const vvTop = vv ? vv.offsetTop : 0;
+        const vvLeft = vv ? vv.offsetLeft : 0;
+        const vvScale = vv ? vv.scale || 1 : 1;
+
+        const shrinkH = appState.baseInnerH > 0 ? appState.baseInnerH - curH : 0;
+        const shrinkVvH = appState.baseVvH > 0 ? appState.baseVvH - vvH : 0;
+        const shrinkW = appState.baseInnerW > 0 ? appState.baseInnerW - curW : 0;
+        const shrinkVvW = appState.baseVvW > 0 ? appState.baseVvW - vvW : 0;
+        const shiftTop = Math.abs(vvTop - appState.baseVvTop);
+        const shiftLeft = Math.abs(vvLeft - appState.baseVvLeft);
+        const shiftScale = Math.abs(vvScale - appState.baseVvScale);
+
+        if (
+          shrinkH > 40 ||
+          shrinkVvH > 40 ||
+          shrinkW > 55 ||
+          shrinkVvW > 55 ||
+          shiftTop > 14 ||
+          shiftLeft > 14 ||
+          shiftScale > 0.05
+        ) {
+          triggerProctorViolation(VIOLATION_TYPES.AI_OVERLAY);
+          return;
+        }
+
+        // 3. Top/bottom/center fixed scrim detection (not triggered during normal scrolling)
+        if (!isCurrentlyScrolling() && curH > 0 && curW > 0) {
+          const midX = Math.floor(curW * 0.5);
+          const checkYs = [12, Math.floor(curH * 0.5), Math.max(0, curH - 16), Math.max(0, curH - 68)];
+          for (let i = 0; i < checkYs.length; i += 1) {
+            const el = document.elementFromPoint(midX, checkYs[i]);
+            if (el && el !== document.body && el !== document.documentElement) {
+              const insideAllowed =
+                el.closest("#activeQuizSection") ||
+                el.closest("header") ||
+                el.closest("#proctorAlertModal") ||
+                el.closest("#adminPortalModal");
+              if (!insideAllowed) {
+                const style = window.getComputedStyle(el);
+                if (style && (style.position === "fixed" || style.position === "sticky")) {
+                  triggerProctorViolation(VIOLATION_TYPES.AI_OVERLAY);
+                  return;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // Attach All Proctoring Listeners
+      function setupProctoringListeners() {
+        captureViewportBaseline();
+
+        // Track normal scrolling so it never causes false alarms
+        window.addEventListener("scroll", () => {
+          appState.lastScrollMs = Date.now();
+        }, { passive: true });
+        window.addEventListener("wheel", () => {
+          appState.lastScrollMs = Date.now();
+        }, { passive: true });
+
+        // 1. Copy / Cut / Selection / Context-menu detection
+        document.addEventListener("copy", (e) => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          e.preventDefault();
+          triggerProctorViolation(VIOLATION_TYPES.COPY);
+        });
+
+        document.addEventListener("cut", (e) => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          e.preventDefault();
+          triggerProctorViolation(VIOLATION_TYPES.COPY);
+        });
+
+        document.addEventListener("contextmenu", (e) => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          e.preventDefault();
+          triggerProctorViolation(VIOLATION_TYPES.COPY);
+        });
+
+        document.addEventListener("selectstart", (e) => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          const t = e.target;
+          if (t && t.closest && (t.closest("button") || t.closest("input"))) return;
+          triggerProctorViolation(VIOLATION_TYPES.COPY);
+        });
+
+        document.addEventListener("selectionchange", () => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          const sel = window.getSelection ? String(window.getSelection()).trim() : "";
+          if (sel.length > 0) {
+            try { window.getSelection().removeAllRanges(); } catch (_) {}
+            triggerProctorViolation(VIOLATION_TYPES.COPY);
+          }
+        });
+
+        // 2. Screenshot & Hardware/Keyboard Shortcut detection
+        document.addEventListener("keydown", (e) => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          const k = (e.key || "").toLowerCase();
+          if (k === "printscreen" || e.keyCode === 44) {
+            triggerProctorViolation(VIOLATION_TYPES.SCREENSHOT);
+            return;
+          }
+          if (e.metaKey && e.shiftKey && (k === "s" || k === "3" || k === "4" || k === "5")) {
+            triggerProctorViolation(VIOLATION_TYPES.SCREENSHOT);
+            return;
+          }
+          if ((e.ctrlKey || e.metaKey) && (k === "c" || k === "x" || k === "a" || k === "s" || k === "p")) {
+            e.preventDefault();
+            triggerProctorViolation(VIOLATION_TYPES.COPY);
+          }
+        });
+
+        // Multi-finger screenshot gesture detection on mobile
+        let maxFingers = 0;
+        let gestureStart = 0;
+        document.addEventListener("touchstart", (e) => {
+          const count = e.touches ? e.touches.length : 1;
+          if (count === 1 && maxFingers === 0) gestureStart = Date.now();
+          if (count > maxFingers) maxFingers = count;
+          if (count >= 2) {
+            triggerProctorViolation(VIOLATION_TYPES.SCREENSHOT);
+          }
+        }, { passive: true });
+
+        document.addEventListener("touchmove", (e) => {
+          const count = e.touches ? e.touches.length : 0;
+          if (count > maxFingers) maxFingers = count;
+          if (count >= 2) {
+            triggerProctorViolation(VIOLATION_TYPES.SCREENSHOT);
+          }
+        }, { passive: true });
+
+        document.addEventListener("touchend", (e) => {
+          const rem = e.touches ? e.touches.length : 0;
+          if (maxFingers >= 2 && Date.now() - gestureStart < 1300) {
+            triggerProctorViolation(VIOLATION_TYPES.SCREENSHOT);
+          }
+          if (rem === 0) {
+            maxFingers = 0;
+            gestureStart = 0;
+          }
+        }, { passive: true });
+
+        // Screen share / getDisplayMedia interception
+        if (navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === "function") {
+          const origDisplayMedia = navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);
+          navigator.mediaDevices.getDisplayMedia = function (...args) {
+            triggerProctorViolation(VIOLATION_TYPES.SCREENSHOT);
+            return origDisplayMedia(...args);
+          };
+        }
+
+        // Touch/pointer cancellation caused by screenshot combo or AI assistant overlay
+        document.addEventListener("touchcancel", () => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          maxFingers = 0;
+          setTimeout(() => {
+            if (!document.hasFocus() || document.hidden) {
+              triggerProctorViolation(VIOLATION_TYPES.SCREENSHOT);
+            } else {
+              inspectOverlayAndFocusSignals();
+            }
+          }, 60);
+        });
+
+        document.addEventListener("pointercancel", () => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          setTimeout(() => {
+            if (!document.hasFocus() || document.hidden) {
+              triggerProctorViolation(VIOLATION_TYPES.SCREENSHOT);
+            } else {
+              inspectOverlayAndFocusSignals();
+            }
+          }, 60);
+        });
+
+        document.addEventListener("pointerleave", () => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          setTimeout(inspectOverlayAndFocusSignals, 80);
+        });
+
+        // 3. Gemini / AI Overlay / Focus & Visibility detection
+        window.addEventListener("blur", () => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          triggerProctorViolation(VIOLATION_TYPES.AI_OVERLAY);
+        });
+
+        document.addEventListener("visibilitychange", () => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          if (document.hidden) {
+            triggerProctorViolation(VIOLATION_TYPES.AI_OVERLAY);
+          } else {
+            setTimeout(() => {
+              inspectOverlayAndFocusSignals();
+              captureViewportBaseline();
+            }, 120);
+          }
+        });
+
+        window.addEventListener("pagehide", () => {
+          if (!appState.isActive || appState.hasSubmitted || appState.isSubmitting) return;
+          triggerProctorViolation(VIOLATION_TYPES.AI_OVERLAY);
+        });
+
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", inspectOverlayAndFocusSignals);
+          window.visualViewport.addEventListener("scroll", inspectOverlayAndFocusSignals);
+        }
+
+        window.addEventListener("resize", inspectOverlayAndFocusSignals);
+      }
+
+      // Render Question Palette (1-30) — strictly clean, zero bugs
+      function renderPalette() {
+        const grid = document.getElementById("questionPaletteGrid");
+        const countLabel = document.getElementById("answeredCountLabel");
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        let answeredCount = 0;
+        QUESTIONS.forEach((q, idx) => {
+          const isAnswered = appState.answers[idx] !== null;
+          if (isAnswered) answeredCount += 1;
+          const isCurrent = idx === appState.currentIndex;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = String(idx + 1);
+          btn.setAttribute("aria-label", `Question ${idx + 1}`);
+          btn.className =
+            "h-8 w-8 rounded-lg border text-xs font-extrabold font-mono-num transition cursor-pointer " +
+            (isCurrent
+              ? "border-indigo-700 bg-indigo-700 text-white"
+              : isAnswered
+              ? "border-indigo-300 bg-indigo-50 text-indigo-900 hover:bg-indigo-100"
+              : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50");
+
+          btn.addEventListener("click", () => {
+            appState.currentIndex = idx;
+            renderCurrentQuestion();
+          });
+          grid.appendChild(btn);
+        });
+
+        if (countLabel) {
+          countLabel.textContent = `Answered: ${answeredCount} / ${QUESTIONS.length}`;
+        }
+      }
+
+      // Render Current Question & Options A/B/C/D — strictly clean, zero bugs
+      function renderCurrentQuestion() {
+        const q = QUESTIONS[appState.currentIndex];
+        if (!q) return;
+
+        document.getElementById("questionProgressBadge").textContent =
+          `Question ${appState.currentIndex + 1} / ${QUESTIONS.length}`;
+        document.getElementById("questionTopicTag").textContent = q.topic;
+        document.getElementById("questionPromptText").textContent = `${q.id}. ${q.prompt}`;
+
+        const list = document.getElementById("answerOptionsList");
+        list.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+
+        q.options.forEach((opt, optIdx) => {
+          const selected = appState.answers[appState.currentIndex] === optIdx;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className =
+            "w-full flex items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition cursor-pointer " +
+            (selected
+              ? "border-indigo-700 bg-indigo-50/70 text-slate-900 ring-1 ring-indigo-600"
+              : "border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50/60");
+
+          const badge = document.createElement("span");
+          badge.className =
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-xs font-extrabold font-mono-num " +
+            (selected
+              ? "border-indigo-700 bg-indigo-700 text-white"
+              : "border-slate-200 bg-white text-slate-700");
+          badge.textContent = letters[optIdx];
+
+          const text = document.createElement("span");
+          text.className = "text-sm sm:text-base font-medium leading-snug";
+          text.textContent = opt;
+
+          btn.appendChild(badge);
+          btn.appendChild(text);
+          btn.addEventListener("click", () => {
+            appState.answers[appState.currentIndex] = optIdx;
+            renderCurrentQuestion();
+          });
+          list.appendChild(btn);
+        });
+
+        document.getElementById("prevQuestionBtn").disabled = appState.currentIndex === 0;
+        document.getElementById("nextQuestionBtn").disabled = appState.currentIndex === QUESTIONS.length - 1;
+        renderPalette();
+      }
+
+      // Render Result Summary & 30-Question Review
+      function renderResultPage(record) {
+        document.getElementById("preTestSection").classList.add("hidden");
+        document.getElementById("activeQuizSection").classList.add("hidden");
+        document.getElementById("resultSection").classList.remove("hidden");
+
+        const statusPill = document.getElementById("resultStatusPill");
+        statusPill.textContent = record.status;
+        statusPill.className =
+          "inline-block rounded-full border px-3 py-1 text-xs font-bold " +
+          (record.status.includes("Violation")
+            ? "border-rose-300 bg-rose-50 text-rose-800"
+            : "border-indigo-200 bg-indigo-50 text-indigo-800");
+
+        document.getElementById("resultCandidateLine").textContent =
+          `${record.name} • Roll: ${record.roll} • Class/Course: ${record.studentClass} • Email: ${record.email} • Completed: ${record.timestamp}`;
+
+        document.getElementById("metricScore").textContent = `${record.score} / ${record.total}`;
+        document.getElementById("metricPercentage").textContent = record.percentage;
+        document.getElementById("metricGrade").textContent = record.grade;
+        document.getElementById("metricWarnings").textContent = record.warnings;
+        document.getElementById("metricTimeTaken").textContent = record.timeTaken;
+
+        const logText = document.getElementById("resultViolationLogText");
+        if (logText) {
+          logText.textContent =
+            record.violationReasons && record.violationReasons !== "None"
+              ? `Detected Violations (${record.warnings}): ${record.violationReasons}`
+              : "Clean Attempt — No proctoring violations detected.";
+        }
+
+        const reviewList = document.getElementById("reviewItemsList");
+        reviewList.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+
+        QUESTIONS.forEach((q, idx) => {
+          const picked = record.answers[idx];
+          const isCorrect = picked === q.answer;
+          const card = document.createElement("div");
+          card.className =
+            "rounded-2xl border p-4 space-y-2 " +
+            (isCorrect ? "border-emerald-200 bg-emerald-50/40" : "border-rose-200 bg-rose-50/40");
+
+          const top = document.createElement("div");
+          top.className = "flex items-start justify-between gap-2";
+
+          const qTitle = document.createElement("p");
+          qTitle.className = "text-sm font-bold text-slate-800";
+          qTitle.textContent = `${q.id}. ${q.prompt}`;
+
+          const badge = document.createElement("span");
+          badge.className =
+            "shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold " +
+            (isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800");
+          badge.textContent = isCorrect ? "Correct" : picked === null ? "Skipped" : "Incorrect";
+
+          top.appendChild(qTitle);
+          top.appendChild(badge);
+
+          const yourAns = picked !== null ? `${letters[picked]}. ${q.options[picked]}` : "Not Answered";
+          const rightAns = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+          const ansLine = document.createElement("p");
+          ansLine.className = "text-xs text-slate-700";
+          ansLine.innerHTML = `<strong>Your Response:</strong> ${yourAns} &nbsp;|&nbsp; <strong>Correct Answer:</strong> ${rightAns}`;
+
+          const expLine = document.createElement("p");
+          expLine.className = "text-xs text-slate-600";
+          expLine.textContent = q.explanation;
+
+          card.appendChild(top);
+          card.appendChild(ansLine);
+          card.appendChild(expLine);
+          reviewList.appendChild(card);
+        });
+      }
+
+      // Global Navigation & Action Functions (Accessible both via listeners & inline onclick)
+      window.startAssessmentFlow = function (e) {
+        if (e && typeof e.preventDefault === "function") e.preventDefault();
+
+        const nameEl = document.getElementById("studentName");
+        const rollEl = document.getElementById("studentRoll");
+        const classEl = document.getElementById("studentClass");
+        const emailEl = document.getElementById("studentEmail");
+        const errEl = document.getElementById("registrationErrorMsg");
+
+        const name = (nameEl ? nameEl.value : "").trim();
+        const roll = (rollEl ? rollEl.value : "").trim();
+        const studentClass = (classEl ? classEl.value : "").trim();
+        const email = (emailEl ? emailEl.value : "").trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        if (!name || !roll || !studentClass || !email) {
+          if (errEl) {
+            errEl.textContent = "Please enter your Full Name, Roll Number, Class / Course, and Email ID before starting.";
+            errEl.classList.remove("hidden");
+          }
+          if (!name && nameEl) nameEl.focus();
+          else if (!roll && rollEl) rollEl.focus();
+          else if (!studentClass && classEl) classEl.focus();
+          else if (!email && emailEl) emailEl.focus();
+          return false;
+        }
+
+        if (!emailPattern.test(email)) {
+          if (errEl) {
+            errEl.textContent = "Please enter a valid Email ID (e.g., student@college.edu).";
+            errEl.classList.remove("hidden");
+          }
+          if (emailEl) emailEl.focus();
+          return false;
+        }
+
+        if (errEl) {
+          errEl.classList.add("hidden");
+          errEl.textContent = "";
+        }
+
+        suppressProctorBriefly(1400);
+        appState.student = { name, roll, studentClass, email };
+        appState.currentIndex = 0;
+        appState.answers = Array(QUESTIONS.length).fill(null);
+        appState.warnings = 0;
+        appState.violationLog = [];
+        appState.isActive = true;
+        appState.isSubmitting = false;
+        appState.hasSubmitted = false;
+        appState.startedAtMs = Date.now();
+        appState.lastViolationMs = 0;
+        appState.lastScrollMs = 0;
+        appState.remainingSec = TOTAL_DURATION_SEC;
+
+        document.getElementById("preTestSection").classList.add("hidden");
+        document.getElementById("resultSection").classList.add("hidden");
+        document.getElementById("activeQuizSection").classList.remove("hidden");
+        document.getElementById("proctorWarningBanner").classList.add("hidden");
+
+        document.getElementById("activeStudentMeta").textContent =
+          `${name} • Roll: ${roll} • Class/Course: ${studentClass} • Email: ${email}`;
+
+        refreshWarningBadgeUI();
+        renderCurrentQuestion();
+        startAssessmentTimers();
+        captureViewportBaseline();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return true;
+      };
+
+      window.navigateQuestion = function (delta) {
+        const nextIdx = appState.currentIndex + delta;
+        if (nextIdx >= 0 && nextIdx < QUESTIONS.length) {
+          appState.currentIndex = nextIdx;
+          renderCurrentQuestion();
+        }
+      };
+
+      window.clearCurrentAnswer = function () {
+        appState.answers[appState.currentIndex] = null;
+        renderCurrentQuestion();
+      };
+
+      window.handleManualSubmit = function () {
+        finalizeSubmissionOnce("Submitted");
+      };
+
+      window.dismissWarningBanner = function () {
+        const banner = document.getElementById("proctorWarningBanner");
+        if (banner) banner.classList.add("hidden");
+      };
+
+      window.closeWarningModal = function () {
+        suppressProctorBriefly(900);
+        const modal = document.getElementById("proctorAlertModal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.style.display = "none";
+        }
+        captureViewportBaseline();
+      };
+
+      window.resetToPreTest = function () {
+        suppressProctorBriefly(1200);
+        stopBackgroundTimers();
+        appState.isActive = false;
+        appState.hasSubmitted = false;
+        appState.isSubmitting = false;
+        appState.warnings = 0;
+        appState.violationLog = [];
+        appState.answers = Array(QUESTIONS.length).fill(null);
+        appState.currentIndex = 0;
+        appState.remainingSec = TOTAL_DURATION_SEC;
+        document.getElementById("timerDisplay").textContent = formatClock(TOTAL_DURATION_SEC);
+
+        document.getElementById("resultSection").classList.add("hidden");
+        document.getElementById("activeQuizSection").classList.add("hidden");
+        document.getElementById("preTestSection").classList.remove("hidden");
+        captureViewportBaseline();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      // Admin Portal Controls
+      window.openAdminPortalModal = function (e) {
+        if (e && typeof e.preventDefault === "function") e.preventDefault();
+        suppressProctorBriefly(1200);
+        const modal = document.getElementById("adminPortalModal");
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        modal.style.display = "flex";
+        const pw = document.getElementById("adminPasswordField");
+        if (pw) {
+          setTimeout(() => {
+            try { pw.focus(); } catch (_) {}
+          }, 50);
+        }
+      };
+
+      window.closeAdminPortalModal = function () {
+        suppressProctorBriefly(900);
+        const modal = document.getElementById("adminPortalModal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.style.display = "none";
+        }
+        captureViewportBaseline();
+      };
+
+      window.unlockAdminPortal = function () {
+        const pw = (document.getElementById("adminPasswordField")?.value || "").trim();
+        const err = document.getElementById("adminAuthError");
+        if (pw === ADMIN_PASS) {
+          if (err) err.classList.add("hidden");
+          document.getElementById("adminAuthPane").classList.add("hidden");
+          document.getElementById("adminDataPane").classList.remove("hidden");
+          window.renderAdminTable();
+        } else if (err) {
+          err.classList.remove("hidden");
+        }
+      };
+
+      function getFilteredAdminRecords() {
+        const q = (document.getElementById("adminFilterInput")?.value || "").trim().toLowerCase();
+        const list = loadRecords();
+        if (!q) return list;
+        return list.filter((r) =>
+          [
+            r.name,
+            r.roll,
+            r.studentClass,
+            r.email,
+            String(r.score),
+            r.percentage,
+            r.grade,
+            r.warnings,
+            r.violationReasons,
+            r.status,
+            r.timeTaken,
+            r.timestamp
+          ]
+            .join(" ")
+            .toLowerCase()
+            .includes(q)
+        );
+      }
+
+      function escapeHtmlStr(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      window.renderAdminTable = function () {
+        const tbody = document.getElementById("adminTableBody");
+        const countEl = document.getElementById("adminTotalCount");
+        if (!tbody || !countEl) return;
+
+        const rows = getFilteredAdminRecords();
+        countEl.textContent = String(rows.length);
+
+        if (!rows.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="13" class="py-8 px-4 text-center text-slate-500">
+                No assessment records match your search.
+              </td>
+            </tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rows
+          .map((r, i) => {
+            const isViol = String(r.status || "").includes("Violation");
+            return `
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-2.5 px-3.5 border-b border-slate-100 font-mono-num text-slate-500">${i + 1}</td>
+                <td class="py-2.5 px-3.5 border-b border-slate-100 font-mono-num text-slate-500 whitespace-nowrap">${escapeHtmlStr(r.timestamp)}</td>
+                <td class="py-2.5 px-3.5 border-b border-slate-100 font-bold text-slate-800 whitespace-nowrap">${escapeHtmlStr(r.name)}</td>
+                <td class="py-2.5 px-3.5 border-b border-slate-100 font-mono-num text-slate-700 whitespace-nowrap">${escapeHtmlStr(r.roll)}</td>
+                <td class="py-2.5 px-3.5 border-b border-slate-100 text-slate-700 whitespace-nowrap">${escapeHtmlStr(r.studentClass)}</td>
+                <td class="py-2.5 px-3.5 border-b border-slate-100 text-slate-700 whitespace-nowrap">${escapeHtmlStr(r.email || "-")}</td>
+                <td class="py-2.5 px-3.5 border-b border-slate-100 font-mono-num font-bold text-slate-800 whitespace-nowrap">${r.score} / ${r.total}</td>
+                <td class="py-2.5 px-3.5 border-b border-slate-100 font-mono-num font-bold text-indigo-700 whitespace-nowrap">${escapeHtmlStr(r.percentage)}</td>
+                <td class="py-2.5 px-3.5 border-b border-slate-100 font-mono-num font-bold text-indigo-900 whitespace-nowrap">${escapeHtmlStr(r.grade)}</td>
+                <td class="py-2.5 px-3.5 border-b border-slate-100 font-mono-num font-bold ${isViol ? "text-rose-700" : "text-slate-700"} whitespace-nowrap">${escapeHtmlStr(r.warnings)}</td>
+                <td class="py-2.5 px-3.5 border-b border-slate-100 text-slate-700 whitespace-nowrap">${escapeHtmlStr(r.violationReasons || "None")}</td>
+                <td class="py-2.5 px-3.5 border-b border-slate-100 font-semibold ${isViol ? "text-rose-700" : "text-emerald-700"} whitespace-nowrap">${escapeHtmlStr(r.status)}</td>
+                <td class="py-2.5 px-3.5 border-b border-slate-100 font-mono-num text-slate-700 whitespace-nowrap">${escapeHtmlStr(r.timeTaken)}</td>
+              </tr>`;
+          })
+          .join("");
+      };
+
+      function buildExportMatrix(records) {
+        const headers = [
+          "#",
+          "Timestamp",
+          "Full Name",
+          "Roll Number",
+          "Class / Course",
+          "Email ID",
+          "Score",
+          "Total",
+          "Percentage",
+          "Grade",
+          "Warnings",
+          "Violation Details",
+          "Status",
+          "Time Taken",
+          ...QUESTIONS.map((q) => `Q${q.id}`)
+        ];
+        const letters = ["A", "B", "C", "D"];
+        const rows = records.map((r, i) => {
+          const qCells = QUESTIONS.map((q, qIdx) => {
+            const ans = Array.isArray(r.answers) ? r.answers[qIdx] : null;
+            return ans !== null && ans !== undefined ? letters[ans] : "-";
+          });
+          return [
+            i + 1,
+            r.timestamp || "-",
+            r.name || "",
+            r.roll || "",
+            r.studentClass || "",
+            r.email || "-",
+            r.score ?? 0,
+            r.total ?? QUESTIONS.length,
+            r.percentage || "0%",
+            r.grade || "-",
+            r.warnings || "0/1",
+            r.violationReasons || "None",
+            r.status || "Submitted",
+            r.timeTaken || "-",
+            ...qCells
+          ];
+        });
+        return { headers, rows };
+      }
+
+      function downloadBlobFile(content, filename, mime) {
+        try {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (err) {
+          console.error("Download error:", err);
+        }
+      }
+
+      function showAdminBanner(msg) {
+        const b = document.getElementById("adminFeedbackBanner");
+        if (b) {
+          b.textContent = msg;
+          b.classList.remove("hidden");
+        }
+      }
+
+      window.exportRecordsXlsx = function () {
+        const records = getFilteredAdminRecords();
+        const { headers, rows } = buildExportMatrix(records);
+        const xmlEsc = (v) =>
+          String(v ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+
+        const xmlRows = [headers, ...rows]
+          .map(
+            (row) =>
+              `<Row>${row
+                .map((cell) => {
+                  const isNum = typeof cell === "number" && Number.isFinite(cell);
+                  return `<Cell><Data ss:Type="${isNum ? "Number" : "String"}">${xmlEsc(cell)}</Data></Cell>`;
+                })
+                .join("")}</Row>`
+          )
+          .join("");
+
+        const xmlDoc = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Worksheet ss:Name="Arithmetic Mean Results">
+  <Table>${xmlRows}</Table>
+ </Worksheet>
+</Workbook>`;
+
+        downloadBlobFile(xmlDoc, "Arithmetic_Mean_Assessment_Results.xlsx", "application/vnd.ms-excel");
+        showAdminBanner(`Exported ${records.length} student record(s) to Arithmetic_Mean_Assessment_Results.xlsx.`);
+      };
+
+      window.exportRecordsCsv = function () {
+        const records = getFilteredAdminRecords();
+        const { headers, rows } = buildExportMatrix(records);
+        const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const csv = [headers, ...rows].map((row) => row.map(csvEsc).join(",")).join("\n");
+        downloadBlobFile("\uFEFF" + csv, "Arithmetic_Mean_Assessment_Results.csv", "text/csv;charset=utf-8;");
+        showAdminBanner(`Downloaded ${records.length} student record(s) as CSV.`);
+      };
+
+      window.exportRecordsTsv = function () {
+        const records = getFilteredAdminRecords();
+        const { headers, rows } = buildExportMatrix(records);
+        const tsv = [headers, ...rows]
+          .map((row) => row.map((c) => String(c ?? "").replace(/\t|\r|\n/g, " ")).join("\t"))
+          .join("\n");
+        downloadBlobFile("\uFEFF" + tsv, "Arithmetic_Mean_Assessment_Results.tsv", "text/tab-separated-values;charset=utf-8;");
+        const drawer = document.getElementById("adminTsvDrawer");
+        const box = document.getElementById("adminTsvBox");
+        if (box) box.value = tsv;
+        if (drawer) drawer.classList.remove("hidden");
+        showAdminBanner(`Exported & opened ${records.length} TSV record(s) below.`);
+      };
+
+      window.copyTsvText = function () {
+        const box = document.getElementById("adminTsvBox");
+        if (!box) return;
+        box.focus();
+        box.select();
+        try {
+          document.execCommand("copy");
+          showAdminBanner("TSV table copied to clipboard.");
+        } catch (_) {
+          showAdminBanner("Select and copy the TSV data directly from the box.");
+        }
+      };
+
+      window.clearAllStoredRecords = function () {
+        persistRecords([]);
+        window.renderAdminTable();
+        showAdminBanner("All stored records have been cleared.");
+      };
+
+      // Cute Perched Pink-and-White & Soft-Blue-and-White "whee!" Bugs on Primary Action Buttons Only
+      function buildBugSvg(variant) {
+        const bodyColor = variant === "blue" ? "#93c5fd" : "#f9a8d4";
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 26 22");
+        svg.setAttribute("class", "perched-bug");
+        svg.innerHTML = `
+          <ellipse cx="8" cy="7" rx="4.6" ry="2.6" transform="rotate(-24 8 7)" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <ellipse cx="18" cy="7" rx="4.6" ry="2.6" transform="rotate(24 18 7)" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <ellipse cx="13" cy="13.5" rx="6" ry="5.2" fill="${bodyColor}" stroke="#1e293b" stroke-width="1.3"/>
+          <circle cx="11" cy="12.8" r="1" fill="#1e293b"/>
+          <circle cx="15" cy="12.8" r="1" fill="#1e293b"/>
+          <circle cx="13" cy="15.3" r="1" fill="#ffffff"/>
+        `;
+        return svg;
+      }
+
+      function triggerBugHop(btn, variant) {
+        if (!btn) return;
+        const oldBug = btn.querySelector(".perched-bug");
+        const oldBubble = btn.querySelector(".whee-bubble");
+        if (oldBug) oldBug.remove();
+        if (oldBubble) oldBubble.remove();
+
+        const bubble = document.createElement("span");
+        bubble.className = "whee-bubble bubble-pop";
+        bubble.textContent = "whee!";
+        btn.appendChild(bubble);
+
+        const hoppingBug = buildBugSvg(variant);
+        hoppingBug.classList.add("bug-hop");
+        btn.appendChild(hoppingBug);
+
+        setTimeout(() => {
+          bubble.remove();
+          hoppingBug.remove();
+          if (!btn.querySelector(".perched-bug")) {
+            const restingBubble = document.createElement("span");
+            restingBubble.className = "whee-bubble";
+            restingBubble.textContent = "whee!";
+            btn.appendChild(restingBubble);
+            btn.appendChild(buildBugSvg(variant));
+          }
+        }, 700);
+      }
+
+      function initActionButtonBugs() {
+        const actionBtns = document.querySelectorAll("button[data-action-bug]");
+        actionBtns.forEach((btn) => {
+          const variant = btn.getAttribute("data-action-bug") || "pink";
+          btn.classList.add("btn-with-bug");
+          if (!btn.querySelector(".whee-bubble")) {
+            const bubble = document.createElement("span");
+            bubble.className = "whee-bubble";
+            bubble.textContent = "whee!";
+            btn.appendChild(bubble);
+          }
+          if (!btn.querySelector(".perched-bug")) {
+            btn.appendChild(buildBugSvg(variant));
+          }
+          if (!btn.dataset.bugListenerAdded) {
+            btn.dataset.bugListenerAdded = "1";
+            btn.addEventListener("pointerdown", () => triggerBugHop(btn, variant), { passive: true });
+          }
+        });
+      }
+
+      function boot() {
+        setupProctoringListeners();
+        initActionButtonBugs();
+        renderCurrentQuestion();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
